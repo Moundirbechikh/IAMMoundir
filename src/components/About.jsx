@@ -549,7 +549,7 @@ export default function About() {
         </AnimatePresence>
         <BackgroundGrid />
 
-        <div className="relative flex-shrink-0 flex flex-col justify-center items-center text-center z-10 pt-22 pb-0">
+        <div className="relative flex-shrink-0 flex flex-col justify-center items-center text-center z-10 py-14 pb-1">
           <motion.p
             initial={{ opacity: 0, y: 6 }}
             animate={!showOverlay ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
@@ -574,7 +574,7 @@ export default function About() {
             initial={{ opacity: 0, x: -20, y: 20 }}
             animate={!showOverlay ? { opacity: 1, x: 0, y: 0 } : {}}
             transition={{ type: "spring", stiffness: 60, damping: 14, delay: 0.5 }}
-            className="relative w-[85%] h-[110px] z-20 self-start -mb-6 rotate-[-4deg] shadow-[8px_10px_20px_rgba(0,0,0,.8)]"
+            className="relative w-[85%] h-[90px] z-20 self-start -mb-6 rotate-[-4deg] shadow-[8px_10px_20px_rgba(0,0,0,.8)]"
           >
             <ParcoursCard
               className="w-full h-full border border-yellow-400/30 rounded-lg"
