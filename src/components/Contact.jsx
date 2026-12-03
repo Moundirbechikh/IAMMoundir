@@ -15,13 +15,22 @@ const links = {
   linkedin: "https://www.linkedin.com/in/bechikh-moundir-0380692aa?utm_source=share_via&utm_content=profile&utm_medium=member_android", // <-- à remplacer
   whatsapp: "https://wa.me/213797252963",
   instagram: "https://www.instagram.com/moundir_bech?igsh=c25yaGl3dGM5NTFz",
+  email: `mailto:${emailAddress}`,
 };
 
-const socials = [
+const desktopSocials = [
   { Icon: Github, href: links.github, label: "GitHub", brand: "#ffffff" },
   { Icon: Linkedin, href: links.linkedin, label: "LinkedIn", brand: "#0A66C2" },
   { Icon: MessageCircle, href: links.whatsapp, label: "WhatsApp", brand: "#25D366" },
   { Icon: Instagram, href: links.instagram, label: "Instagram", brand: "#E1306C" },
+  { Icon: Mail, href: links.email, label: "Email", brand: "#3b82f6" },
+];
+
+const mobileSocials = [
+  { Icon: Github, href: links.github, label: "GitHub", brand: "#ffffff" },
+  { Icon: Linkedin, href: links.linkedin, label: "LinkedIn", brand: "#0A66C2" },
+  { Icon: MessageCircle, href: links.whatsapp, label: "WhatsApp", brand: "#25D366" },
+  { Icon: Mail, href: links.email, label: "Email", brand: "#3b82f6" },
 ];
 
 const ACCENT = "#3b82f6"; // bleu — couleur d'accent de la section Contact
@@ -280,8 +289,8 @@ function SocialKey({ Icon, href, label, brand }) {
   return (
     <motion.a
       href={href}
-      target="_blank"
-      rel="noreferrer"
+      target={href.startsWith("mailto:") ? undefined : "_blank"}
+      rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
       initial="rest"
       whileHover="hover"
       whileTap={{ scale: 0.95 }}
@@ -386,7 +395,7 @@ export default function Contact() {
               <MailCard mode="hover" className="flex-1 h-[70px]" />
             </div>
             <div className="flex items-center gap-3">
-              {socials.map((s) => <SocialKey key={s.label} {...s} />)}
+              {desktopSocials.map((s) => <SocialKey key={s.label} {...s} />)}
             </div>
           </div>
         </motion.div>
@@ -467,7 +476,7 @@ export default function Contact() {
                     <MailCard mode="click" className="flex w-[90vw] h-[55px]" />
                   </div>
                   <div className="flex justify-center items-center gap-2.5">
-                    {socials.map((s) => <SocialKey key={s.label} {...s} />)}
+                    {mobileSocials.map((s) => <SocialKey key={s.label} {...s} />)}
                   </div>
                 </div>
 

@@ -6,18 +6,18 @@ import Evolution from "./components/Evolution"; // 1. Import du composant
 import ProjectsHolder from "./components/ProjectsHolder";
 import ArchiveHolder from "./components/ArchiveHolder";
 import Contact from "./components/Contact";
+import ThankYou from "./components/ThankYou";
 import { useFullPageScroll } from "./hooks/useFullPageScroll";
 import { useIsDesktop } from "./hooks/useIsDesktop";
 
 const sections = [
   { id: "hero", label: "Accueil", Component: Hero, color: "#ffffff", text: "dark" },
   { id: "about", label: "Qui suis-je", Component: About, color: "#facc15", text: "dark" },
-  // 2. Ajout de la section Parcours avec la couleur green-500 (#22c55e)
-
   { id: "projects", label: "Projets", Component: ProjectsHolder, color: "#ef4444", text: "light" },
   { id: "archives", label: "Archives", Component: ArchiveHolder, color: "#6b7280", text: "light" },
   { id: "parcours", label: "Parcours", Component: Evolution, color: "#22c55e", text: "light" },
   { id: "contact", label: "contact", Component: Contact, color: "#3b82f6", text: "dark" },
+  { id: "thanks", label: "Merci", Component: ThankYou, color: "#a855f7", text: "light" },
 ];
 
 function App() {
