@@ -106,11 +106,14 @@ export default function ThankYou({ sections, onNavigate }) {
     }
   };
 
+  const portfolioUrl = typeof window !== "undefined" ? window.location.origin : "https://iam-moundir.vercel.app/";
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=18&data=${encodeURIComponent(portfolioUrl)}`;
+
   return (
     <div ref={sectionRef} className="w-full h-full relative">
       
-      {/* ============================ DESKTOP (Design centré & épuré, style About/Hero) ============================ */}
-      <section className="hidden lg:flex relative w-full h-screen bg-[#080808] overflow-hidden font-cartoon text-white flex-col justify-center items-center text-center px-12 py-10">
+      {/* ============================ DESKTOP 70 / 30 ============================ */}
+      <section className="hidden lg:flex relative w-full h-screen bg-[#080808] overflow-hidden font-cartoon text-white flex-row px-10 py-8 gap-8">
         <AnimatePresence>{showOverlay && <IntroOverlay key="intro-thanks-d" startAnimation={isInView} />}</AnimatePresence>
         <BackgroundGrid />
 
@@ -118,23 +121,23 @@ export default function ThankYou({ sections, onNavigate }) {
           initial={{ opacity: 0, y: 20 }}
           animate={!showOverlay ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="relative z-10 max-w-4xl flex flex-col items-center"
+          className="relative z-10 flex-[0.70] h-full flex flex-col items-center justify-center text-center px-6"
         >
-          <GiantTitle isVisible={!showOverlay} className="text-[7.9vw] mb-6">
+          <GiantTitle isVisible={!showOverlay} className="text-[7.2vw] mb-5 leading-[0.9]">
             MERCI D'AVOIR<br />
             <span className="bg-purple-500 text-black px-3 pb-1">EXPLORÉ MON UNIVERS</span>
           </GiantTitle>
 
-          <p className="font-cartoon text-[1.7vw] text-white/80 leading-relaxed uppercase tracking-wide max-w-2xl mb-2">
+          <p className="font-cartoon text-[1.35vw] text-white/80 leading-relaxed uppercase tracking-wide max-w-2xl mb-7">
             Votre visite sur ce portfolio me touche énormément. J'espère que mon parcours et mes projets vous ont inspiré. Restons connectés !
           </p>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center justify-center gap-5">
             {projectsIndex !== undefined && projectsIndex !== -1 && (
               <button
                 type="button"
                 onClick={() => handleGoTo('projects')}
-                className="bg-purple-500 hover:bg-purple-400 text-black px-10 py-5 font-cartoon uppercase tracking-widest text-xl rounded-2xl transition-all duration-300 shadow-[0_8px_0_#000] hover:translate-y-[-2px] active:translate-y-[2px] font-black"
+                className="bg-purple-500 hover:bg-purple-400 text-black px-8 py-4 font-cartoon uppercase tracking-widest text-lg rounded-2xl transition-all duration-300 shadow-[0_8px_0_#000] hover:-translate-y-0.5 active:translate-y-0.5 font-black"
               >
                 Voir mes projets
               </button>
@@ -144,7 +147,7 @@ export default function ThankYou({ sections, onNavigate }) {
               <button
                 type="button"
                 onClick={() => handleGoTo('contact')}
-                className="bg-[#161616] hover:bg-[#222222] text-white border-2 border-white/20 px-10 py-5 font-cartoon uppercase tracking-widest text-xl rounded-2xl transition-all duration-300 shadow-[0_8px_0_#000] hover:translate-y-[-2px] active:translate-y-[2px] font-black"
+                className="bg-[#161616] hover:bg-[#222222] text-white border-2 border-white/20 px-8 py-4 font-cartoon uppercase tracking-widest text-lg rounded-2xl transition-all duration-300 shadow-[0_8px_0_#000] hover:-translate-y-0.5 active:translate-y-0.5 font-black"
               >
                 Aller au contact
               </button>
@@ -152,59 +155,75 @@ export default function ThankYou({ sections, onNavigate }) {
           </div>
         </motion.div>
 
-        {/* Logo en bas à droite depuis /logo.png */}
-        <div className="absolute bottom-6 right-8 z-30 pointer-events-none">
-          <img src="/logo.png" alt="Logo" className="w-20 h-20 object-contain drop-shadow-md" />
-        </div>
+        <motion.div
+          initial={{ opacity: 0, x: 30 }}
+          animate={!showOverlay ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
+          transition={{ duration: 0.5, delay: 0.35 }}
+          className="relative z-10 flex-[0.30] h-full flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-black/30 backdrop-blur-sm px-6"
+        >
+          <div className="relative flex flex-col items-center justify-center">
+            <div className="bg-white p-5 rounded-2xl shadow-[0_18px_45px_rgba(168,85,247,0.22)]">
+              <img src={qrUrl} alt="QR code vers le portfolio" className="w-[18vw] h-[18vw] max-w-[280px] max-h-[280px] min-w-[180px] min-h-[180px] object-contain" />
+            </div>
+            <p className="mt-5 text-white/60 uppercase text-sm tracking-[0.24em]">Scannez pour visiter</p>
+            <img src="/logo.png" alt="Logo Moundir" className="mt-4 w-20 h-20 object-contain drop-shadow-lg" />
+          </div>
+        </motion.div>
       </section>
 
       {/* ============================ MOBILE ============================ */}
-      <section className="flex lg:hidden relative w-full h-[100dvh] bg-[#080808] overflow-hidden font-cartoon text-white flex-col justify-center pt-16 px-6 pb-12">
+      <section className="flex lg:hidden relative w-full h-dvh bg-[#080808] overflow-hidden font-cartoon text-white flex-col px-5 pt-24 pb-5">
         <AnimatePresence>{showOverlay && <IntroOverlay key="intro-thanks-m" startAnimation={isInView} />}</AnimatePresence>
         <BackgroundGrid />
 
         <motion.div
-          initial={false}
-          animate={{ opacity: showOverlay ? 0 : 1 }}
-          transition={{ duration: 0.25 }}
-          className="relative z-10 flex flex-col justify-center h-full text-center items-center"
+          initial={{ opacity: 0, y: 16 }}
+          animate={!showOverlay ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          transition={{ duration: 0.45, delay: 0.15 }}
+          className="relative z-10 flex flex-col items-center text-center"
         >
-          <GiantTitle isVisible={!showOverlay} className="text-[15vw] mb-4">
+          <GiantTitle isVisible={!showOverlay} className="text-[15vw] sm:text-[11vw] mb-2 leading-[0.86]">
             MERCI D'AVOIR<br />
-            <span className="bg-purple-500 text-black px-2 pb-1">EXPLORÉ MON UNIVERS</span>
+            <span className="bg-purple-500 text-black px-2">EXPLORÉ MON UNIVERS</span>
           </GiantTitle>
 
-          <p className="font-cartoon text-[5.5vw] text-white/80 leading-relaxed uppercase tracking-wide mb-8 max-w-md">
+          <p className="font-cartoon text-[4.8vw] sm:text-[3.2vw] text-white/80 leading-snug uppercase tracking-wide max-w-md mb-5">
             Votre visite sur ce portfolio me touche énormément. J'espère que mon parcours et mes projets vous ont inspiré. Restons connectés !
           </p>
 
-          <div className="flex flex-col gap-4 w-full max-w-xs">
-            {projectsIndex !== undefined && projectsIndex !== -1 && (
-              <button
-                type="button"
-                onClick={() => handleGoTo('projects')}
-                className="w-full bg-purple-500 text-black py-4 font-cartoon uppercase tracking-widest text-lg rounded-2xl shadow-[0_6px_0_#000] font-black text-center"
-              >
-                Voir mes projets
-              </button>
-            )}
+          {contactIndex !== undefined && contactIndex !== -1 && (
+            <button
+              type="button"
+              onClick={() => handleGoTo('contact')}
+              className="w-full bg-[#161616] text-white border-2 border-white/20 py-3.5 font-cartoon uppercase tracking-widest text-lg rounded-xl shadow-[0_5px_0_#000] font-black"
+            >
+              Aller au contact
+            </button>
+          )}
 
-            {contactIndex !== undefined && contactIndex !== -1 && (
-              <button
-                type="button"
-                onClick={() => handleGoTo('contact')}
-                className="w-full bg-[#161616] text-white border-2 border-white/20 py-4 font-cartoon uppercase tracking-widest text-lg rounded-2xl shadow-[0_6px_0_#000] font-black text-center"
-              >
-                Aller au contact
-              </button>
-            )}
-          </div>
+          {projectsIndex !== undefined && projectsIndex !== -1 && (
+            <button
+              type="button"
+              onClick={() => handleGoTo('projects')}
+              className="w-full mt-3 bg-purple-500 text-black py-3.5 font-cartoon uppercase tracking-widest text-lg rounded-xl shadow-[0_5px_0_#000] font-black"
+            >
+              Voir mes projets
+            </button>
+          )}
         </motion.div>
 
-        {/* Logo en bas à droite sur mobile depuis /logo.png */}
-        <div className="absolute bottom-4 right-4 z-30 pointer-events-none">
-          <img src="/logo.png" alt="Logo" className="w-12 h-12 object-contain drop-shadow-md" />
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={!showOverlay ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          transition={{ duration: 0.45, delay: 0.35 }}
+          className="relative z-20 my-auto"
+        >
+          <div className="h-[42vw] max-h-[45vw] min-h-[44vw] flex items-center justify-center">
+            <div className="h-full aspect-square bg-white p-2 rounded-2xl shadow-[0_10px_30px_rgba(168,85,247,0.22)] flex items-center justify-center">
+              <img src={qrUrl} alt="QR code vers le portfolio" className="w-full h-full object-contain" />
+            </div>
+          </div>
+        </motion.div>
       </section>
 
     </div>

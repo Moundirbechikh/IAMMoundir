@@ -16,6 +16,7 @@
     "@types/three": "^0.185.0",
     "framer-motion": "^12.34.5",
     "lucide-react": "^0.576.0",
+    "qrcode.react": "^4.2.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.18.1",
