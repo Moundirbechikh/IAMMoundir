@@ -564,7 +564,7 @@ export default function Hero({ sections = [], onNavigate }) {
             transition={{ delay: 2.1, duration: 0.5, ease: "easeOut" }}
             className="w-[48%] h-full"
           >
-            <MobileCard cardData={mobileCardsData.projets} onCtaClick={() => goToSection(mobileCardsData.projets.cta.targetId)}>
+            <MobileCard cardData={mobileCardsData.projets} onCtaClick={() => goToSection(mobileCardsData.projets.cta.targetId)} revealContent="DÉCOUVREZ UNE SÉLECTION DE MES RÉALISATIONS ALLIANT DESIGN IMMERSIF ET DÉFIS TECHNIQUES.">
               <span className="block font-cartoon uppercase tracking-tight text-white text-[8vw] sm:text-[4.5vw] md:text-[3.5vw] leading-none text-center mb-1">
                 Mes
                 <br />
@@ -649,7 +649,7 @@ export default function Hero({ sections = [], onNavigate }) {
               transition={{ delay: 2.1, duration: 0.5, ease: "easeOut" }}
               className="flex-1 min-h-0"
             >
-              <MobileCard cardData={mobileCardsData.parcours} onCtaClick={() => goToSection(mobileCardsData.parcours.cta.targetId)}>
+              <MobileCard cardData={mobileCardsData.parcours} onCtaClick={() => goToSection(mobileCardsData.parcours.cta.targetId)} revealContent="L'ÉVOLUTION DE MES COMPÉTENCES ET DE MA PASSION POUR LA TECH AU FIL DES ANNÉES.">
                 <span className="block font-cartoon uppercase tracking-tight text-white text-[7.5vw] sm:text-[4.2vw] md:text-[3.2vw] leading-none text-center mb-1">
                   parcours ?
                 </span>
